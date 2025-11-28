@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PXcalc - Clear and simple online calculators</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo" id="logo" onclick="showHome()" style="cursor: pointer">
+        PXcalc
+      </div>
+    </header>
+
+    <main>
+      <!-- Home Page -->
+      <div id="homePage" class="page active">
+        <h1>Clear and simple online calculators</h1>
+        <ul class="calculator-list">
+          <li>
+            <a href="#" onclick="showConverter('px-to-rem'); return false;"
+              >PX to REM converter</a
+            >
+          </li>
+          <li>
+            <a href="#" onclick="showConverter('px-to-em'); return false;"
+              >PX to EM converter</a
+            >
+          </li>
+          <li>
+            <a
+              href="#"
+              onclick="showConverter('px-to-percentage'); return false;"
+              >PX to percentage converter</a
+            >
+          </li>
+        </ul>
+      </div>
+
+      <!-- PX to REM Converter -->
+      <div id="px-to-rem" class="page converter-page">
+        <h1>PX to REM converter</h1>
+
+        <div class="converter-container">
+          <div class="input-section">
+            <label>Pixels</label>
+            <div class="input-wrapper">
+              <button
+                class="copy-btn"
+                onclick="copyToClipboard('pxRemInput', this)"
+              >
+                Copy
+              </button>
+              <input
+                type="number"
+                id="pxRemInput"
+                value="10"
+                oninput="convertPxToRem()"
+              />
+              <span class="unit">px</span>
+            </div>
+          </div>
+
+          <div class="arrow-container">
+            <div class="arrow">⇄</div>
+            <div class="swap-icon">«»</div>
+          </div>
+
+          <div class="output-section">
+            <label>REM</label>
+            <div class="input-wrapper">
+              <button
+                class="copy-btn"
+                onclick="copyToClipboard('remOutput', this)"
+              >
+                Copy
+              </button>
+              <div class="output-value" id="remOutput">0.625</div>
+              <span class="unit">rem</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="base-size">
+          Calculation based on a font-size of
+          <input
+            type="number"
+            id="baseSizeRem"
+            value="16"
+            min="1"
+            onchange="convertPxToRem()"
+          />
+          pixel.
+        </div>
+      </div>
+
+      <!-- PX to EM Converter -->
+      <div id="px-to-em" class="page converter-page">
+        <h1>PX to EM converter</h1>
+
+        <div class="converter-container">
+          <div class="input-section">
+            <label>Pixels</label>
+            <div class="input-wrapper">
+              <button
+                class="copy-btn"
+                onclick="copyToClipboard('pxEmInput', this)"
+              >
+                Copy
+              </button>
+              <input
+                type="number"
+                id="pxEmInput"
+                value="10"
+                oninput="convertPxToEm()"
+              />
+              <span class="unit">px</span>
+            </div>
+          </div>
+
+          <div class="arrow-container">
+            <div class="arrow">⇄</div>
+            <div class="swap-icon">«»</div>
+          </div>
+
+          <div class="output-section">
+            <label>EM</label>
+            <div class="input-wrapper">
+              <button
+                class="copy-btn"
+                onclick="copyToClipboard('emOutput', this)"
+              >
+                Copy
+              </button>
+              <div class="output-value" id="emOutput">0.625</div>
+              <span class="unit">em</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="base-size">
+          Calculation based on a font-size of
+          <input
+            type="number"
+            id="baseSizeEm"
+            value="16"
+            min="1"
+            onchange="convertPxToEm()"
+          />
+          pixel.
+        </div>
+      </div>
+
+      <!-- PX to Percentage Converter -->
+      <div id="px-to-percentage" class="page converter-page">
+        <h1>PX to percentage converter</h1>
+
+        <div class="converter-container">
+          <div class="input-section">
+            <label>Pixels</label>
+            <div class="input-wrapper">
+              <button
+                class="copy-btn"
+                onclick="copyToClipboard('pxPercentageInput', this)"
+              >
+                Copy
+              </button>
+              <input
+                type="number"
+                id="pxPercentageInput"
+                value="10"
+                oninput="convertPxToPercentage()"
+              />
+              <span class="unit">px</span>
+            </div>
+          </div>
+
+          <div class="arrow-container">
+            <div class="arrow">⇄</div>
+            <div class="swap-icon">«»</div>
+          </div>
+
+          <div class="output-section">
+            <label>Percentages</label>
+            <div class="input-wrapper">
+              <button
+                class="copy-btn"
+                onclick="copyToClipboard('percentageOutput', this)"
+              >
+                Copy
+              </button>
+              <div class="output-value" id="percentageOutput">62.5</div>
+              <span class="unit">%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="base-size">
+          Calculation based on a font-size of
+          <input
+            type="number"
+            id="baseSizePercentage"
+            value="16"
+            min="1"
+            onchange="convertPxToPercentage()"
+          />
+          pixel.
+        </div>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

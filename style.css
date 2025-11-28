@@ -1,0 +1,241 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif;
+  background-color: #1e1e1e;
+  color: #e0e0e0;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 600;
+  color: #e0e0e0;
+}
+
+.menu-icon {
+  font-size: 24px;
+  cursor: pointer;
+  color: #e0e0e0;
+  user-select: none;
+}
+
+.menu-icon:hover {
+  opacity: 0.8;
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 32px;
+  font-weight: 400;
+  margin-bottom: 40px;
+  color: #e0e0e0;
+  text-align: center;
+}
+
+.calculator-list {
+  list-style: none;
+  padding: 0;
+  text-align: center;
+}
+
+.calculator-list li {
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.calculator-list a {
+  color: #e0e0e0;
+  text-decoration: none;
+  font-size: 18px;
+  padding: 12px 0;
+  transition: color 0.2s;
+  display: inline-block;
+}
+
+.calculator-list a:hover {
+  color: #ffffff;
+}
+
+.calculator-list li::before {
+  content: "•";
+  color: #e0e0e0;
+  margin-right: 12px;
+  display: inline;
+}
+
+/* Page visibility */
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+/* Converter Page Styles */
+.converter-page h1 {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.converter-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.input-section,
+.output-section {
+  flex: 1;
+  min-width: 280px;
+  max-width: 400px;
+}
+
+.input-section label,
+.output-section label {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 16px;
+  color: #e0e0e0;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  background-color: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 16px;
+  gap: 12px;
+}
+
+.copy-btn {
+  background: none;
+  border: none;
+  color: #e0e0e0;
+  cursor: pointer;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+.copy-btn:hover {
+  color: #ffffff;
+}
+
+.input-wrapper input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #e0e0e0;
+  font-size: 32px;
+  font-weight: 300;
+  outline: none;
+  text-align: center;
+}
+
+/* Hide number input arrows */
+.input-wrapper input[type="number"]::-webkit-inner-spin-button,
+.input-wrapper input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.output-value {
+  flex: 1;
+  color: #4a9eff;
+  font-size: 32px;
+  font-weight: 300;
+  text-align: center;
+}
+
+.unit {
+  color: #999;
+  font-size: 18px;
+}
+
+.swap-icon {
+  text-align: center;
+  margin-top: 8px;
+  color: #666;
+  font-size: 14px;
+}
+
+.arrow-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.arrow {
+  font-size: 32px;
+  color: #666;
+  user-select: none;
+}
+
+.base-size {
+  text-align: center;
+  color: #999;
+  font-size: 14px;
+  margin-top: 40px;
+}
+
+.base-size input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #555;
+  color: #e0e0e0;
+  font-size: 14px;
+  width: 40px;
+  text-align: center;
+  outline: none;
+  padding: 2px 4px;
+}
+
+.base-size input:hover,
+.base-size input:focus {
+  border-bottom-color: #4a9eff;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .converter-container {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .arrow {
+    transform: rotate(90deg);
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .input-wrapper input,
+  .output-value {
+    font-size: 24px;
+  }
+}
